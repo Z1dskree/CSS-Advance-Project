@@ -1,0 +1,213 @@
+:root {
+    /* text colors: hsl */
+    --text-color: hsl(23, 37%, 12%);
+    --text-muted: hsl(25, 16%, 36%);
+    --text-light: hsl(32, 100%, 97%);
+    --text-accent: hsl(22, 73%, 41%);
+
+    /* text sizes */
+    --text-small: clamp(0.875rem, 0.8rem + 0.25vw, 1.125rem);
+    --text-base: clamp(1rem, 0.9rem + 0.4vw, 1.375rem);
+    --text-lead: clamp(1.25rem, 1rem + 0.8vw, 2rem);
+    --heading-m: clamp(1.25rem, 1.05rem + 0.7vw, 1.875rem);
+    --heading-l: clamp(1.75rem, 1.2rem + 1.8vw, 3.25rem);
+    --heading-xl: clamp(2.25rem, 1.2rem + 3.8vw, 5rem);
+
+   /* other  */
+    --bg-page: hsl(32, 100%, 97%);
+    --bg-card: hsl(30, 57%, 89%);
+    --bg-dark: hsl(23, 37%, 12%);
+    --space: 1.5rem;
+}
+
+body {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: var(--text-base);
+    color: var(--text-color);
+    background-color: var(--bg-page);
+    line-height: 1.5;
+}
+
+h1 { font-size: var(--heading-xl); line-height: 1.1;}
+h2 { font-size: var(--heading-l); line-height: 1.2;}
+h3 { font-size: var(--heading-m);}
+
+a {color: inherit; }
+
+/* logo */
+.site-logo img {
+    width: 100px;
+    height: 100px;
+   
+}
+
+/* Header */
+.site-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: var(--space);
+}
+
+.nav-list {
+    display: flex;
+    gap: var(--space);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-list a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: var(--text-small);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* hero section */
+.hero {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space);
+    padding: var(--space);
+}
+ 
+.eyebrow {
+    font-size: var(--text-small);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-accent);
+    margin-bottom: 0.5rem;
+}
+
+.lead {
+    font-size: var(--text-lead);
+    color: var(--text-muted);
+    margin: 1rem 0 var(--space);
+}
+
+.button {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--text-accent);
+    color: var(--text-light);
+    text-decoration: none;
+    border-radius: 2rem;
+    font-size: var(--text-base);
+}
+
+.hero-image {
+    width: 100%;
+    height: auto;
+    border-radius: 1rem;
+}
+
+/* section */
+.section {
+    padding: calc(var(--space) * 2 ) var(--space);
+}
+
+.section h2 {
+    margin-bottom: var(--space);
+}
+
+/* cards */
+.card-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space);
+}
+
+.card {
+    background-color: var(--bg-card);
+    padding: var(--space);
+    border-radius: 1rem;
+}
+
+.card h3 {
+    margin-bottom: 0.5rem;
+}
+
+.card p {
+    color: var(--text-muted);
+}
+
+/* story */
+.story {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space);
+}
+
+.story-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 1rem;
+}
+
+.story-text p + p{
+    margin-top: 1rem;
+}
+
+/* visit */
+.visit {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    text-align: center;
+}
+
+/* footer */
+.site-footer {
+    padding: var(--space);
+    text-align: center;
+    font-size: var(--text-small);
+    color: var(--text-muted);
+}
+
+/* media queries */
+@media (min-width: 48em) {
+    .site-header {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: var(--space) 5%;
+    }
+
+    .hero {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: calc(var(--space) *2);
+        padding: calc(var(--space) * 2) 5%;
+    }
+
+    .section {
+        padding: calc(var(--space) * 3) 5%;
+    }
+
+    /* three columns */
+    .card-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* two columns with flexbox */
+    .story {
+        flex-direction: row;
+        align-items: center;
+        gap: calc(var(--space) * 2);
+}
+
+.story-image, .story-text {
+    flex:1;
+}
+
+}
+
+@media (min-width: 75em) {
+    .hero,
+    .section:not(.visit) {
+        max-width: 90rem;
+        margin-inline: auto;
+    }
+}
